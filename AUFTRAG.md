@@ -27,6 +27,6 @@ Statisch ohne Build: `index.html`, `style.css`, `app.js`. Repo `hinnerk-1/funkti
 Siehe Abschnitt „Stand“ unten, nach jeder Änderung aktualisieren.
 
 ## Stand
-12.12.2026: Erster Stand lokal gebaut und geprüft (Chrome ohne Anzeige, 1180×820, 820×1180, 390×844): fünf Funktionsfamilien mit Graph, Reglern, Formel, Tabelle, Alltagsszene und Grenze, Lernweg Klasse 5–13, sechs Prüfkarten. Nur erklären, keine Übungen. Noch nicht veröffentlicht, noch kein GitHub-Repo.
+12.12.2026: Erster Stand lokal gebaut und geprüft (Chrome ohne Anzeige, 1180×820, 820×1180, 390×844): fünf Funktionsfamilien mit Graph, Reglern, Formel, Tabelle, Alltagsszene und Grenze, Lernweg Klasse 5–13, sechs Prüfkarten. Nur erklären, keine Übungen. Online seit 12.12.2026: https://hinnerk-1.github.io/funktionswerkstatt/ (Repo hinnerk-1/funktionswerkstatt, Pages aus main).
 
 Offen: Prüfung auf echtem iPad/iPhone; Fehlvorstellungen vor Veröffentlichung gegen Fachliteratur prüfen (siehe `RECHERCHE.md`); weitere Familien (Wurzel, Betrag, gebrochen-rational), Bruchrechnung und Geometrie als eigene Modelle.
