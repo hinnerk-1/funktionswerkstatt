@@ -27,6 +27,7 @@ Statisch ohne Build: `index.html`, `style.css`, `app.js`. Repo `hinnerk-1/funkti
 Siehe Abschnitt „Stand“ unten, nach jeder Änderung aktualisieren.
 
 ## Stand
+13.12.2026: Befunde aus Prüfbericht umgesetzt: dynamisches Steigungsdreieck, Karte 3 (`2ˣ` vs. `x²`) mit x-Tabelle 0..5, angepasstem Bereich und Schnittpunkt (4 | 16), Sinus-Achse auf `[−2π; 2π]` mit π-Ticks und robuster Periodenklammer, konsistente Grenz- und Negativwerte (`exp` a ≤ 0 / b = 1, `quad` a = 0, `prop`), dynamische Alltagsszenen (Waage, Parabel/Hängebrücke/Gerade, Bakterien, Riesenrad), responsive Familien-Buttons per CSS, Prüfkarten mit „Aufdecken“ + „Im Modell prüfen“ (Fokus/Highlight auf Hinweis), kompaktere Abstände für „Ein Blick, ohne Scrollen“ sowie `aria-valuetext`.
 12.12.2026: Erster Stand lokal gebaut und geprüft (Chrome ohne Anzeige, 1180×820, 820×1180, 390×844): fünf Funktionsfamilien mit Graph, Reglern, Formel, Tabelle, Alltagsszene und Grenze, Lernweg Klasse 5–13, sechs Prüfkarten. Nur erklären, keine Übungen. Online seit 12.12.2026: https://hinnerk-1.github.io/funktionswerkstatt/ (Repo hinnerk-1/funktionswerkstatt, Pages aus main).
 
 Offen: Prüfung auf echtem iPad/iPhone; Fehlvorstellungen vor Veröffentlichung gegen Fachliteratur prüfen (siehe `RECHERCHE.md`); weitere Familien (Wurzel, Betrag, gebrochen-rational), Bruchrechnung und Geometrie als eigene Modelle.

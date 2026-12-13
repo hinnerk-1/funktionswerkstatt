@@ -28,29 +28,30 @@ button { cursor: pointer; }
 .lead { margin: 0; max-width: 28em; color: var(--leise); text-align: right; }
 
 /* Held: Graph links, Regler und Szene rechts */
-.held { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: 24px; height: calc(100svh - 108px); min-height: 640px; max-height: 920px; }
-.links { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+.held { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: 20px; height: calc(100svh - 100px); min-height: 620px; max-height: 920px; }
+.links { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
 .graphbox { flex: 1; min-height: 0; display: grid; place-items: center; background: var(--blatt); border: 1px solid var(--rand); border-radius: 16px; padding: 8px; box-shadow: 0 8px 24px -16px rgba(20,35,79,.4); }
 #graph { display: block; touch-action: pan-y; }
 .rechts > * { flex-shrink: 0; }
-.rechts { display: flex; flex-direction: column; gap: 12px; min-height: 0; padding: 16px; background: var(--blatt); border: 1px solid var(--rand); border-radius: 16px; box-shadow: 0 8px 24px -16px rgba(20,35,79,.4); overflow: auto; }
+.rechts { display: flex; flex-direction: column; gap: 8px; min-height: 0; padding: 12px 14px; background: var(--blatt); border: 1px solid var(--rand); border-radius: 16px; box-shadow: 0 8px 24px -16px rgba(20,35,79,.4); overflow: auto; }
 
 /* Auswahl der Funktionsart */
 .seg { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding: 4px; border: 1px solid var(--rand); border-radius: 12px; background: var(--papier); }
-.seg button { min-height: 48px; padding: 4px; border: 0; border-radius: 8px; background: transparent; font-weight: 700; font-size: 14px; line-height: 1.15; display: grid; place-items: center; align-content: center; gap: 2px; }
+.seg button { min-height: 46px; padding: 4px; border: 0; border-radius: 8px; background: transparent; font-weight: 700; font-size: 14px; line-height: 1.15; display: grid; place-items: center; align-content: center; gap: 2px; }
+.seg .kurz { display: none; }
 .seg button small { font: 500 11px/1 var(--mono); color: var(--leise); }
 .seg button[aria-pressed=true] { background: var(--tinte); color: #fff; }
 .seg button[aria-pressed=true] small { color: #c9d4f2; }
 
 /* Formel */
-.formelbox { background: #fffbe0; border: 1px solid #e8d98a; border-radius: 12px; padding: 12px 16px; }
-.formel { margin: 0; font: 500 clamp(20px, 2.1vw, 26px)/1.3 var(--mono); }
-.stufe { margin: 4px 0 0; font-size: 14px; color: var(--leise); }
+.formelbox { background: #fffbe0; border: 1px solid #e8d98a; border-radius: 12px; padding: 8px 14px; }
+.formel { margin: 0; font: 500 clamp(20px, 2.1vw, 25px)/1.25 var(--mono); }
+.stufe { margin: 2px 0 0; font-size: 14px; color: var(--leise); }
 .p-m, .p-a { color: var(--blau); } .p-d, .p-c { color: var(--gruen); } .p-b, .p-e { color: var(--viol); } .p-q { color: var(--orange); }
 .formel .p { font-weight: 500; padding: 0 3px; border-radius: 4px; background: rgba(255,255,255,.7); }
 
 /* Regler */
-.regler { display: grid; gap: 4px; }
+.regler { display: grid; gap: 2px; }
 .reihe { display: grid; grid-template-columns: 28px minmax(0, 1fr) 64px; align-items: center; gap: 12px; min-height: 44px; }
 .reihe label { font: 700 18px/1 var(--mono); text-align: center; }
 .reihe output { font: 500 15px var(--mono); text-align: right; }
@@ -59,21 +60,22 @@ button { cursor: pointer; }
 .reihe input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -10px; border-radius: 50%; background: var(--c); border: 3px solid #fff; box-shadow: 0 0 0 1px var(--c), 0 2px 6px rgba(0,0,0,.3); }
 .reihe input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: var(--rand); }
 .reihe input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--c); border: 3px solid #fff; box-shadow: 0 0 0 1px var(--c); }
-.hinweis { margin: 0; min-height: 3em; padding: 8px 12px; border-left: 4px solid var(--marker); background: #fffdf0; border-radius: 0 8px 8px 0; font-size: 15px; }
+.hinweis { margin: 0; min-height: 3em; padding: 8px 12px; border-left: 4px solid var(--marker); background: #fffdf0; border-radius: 0 8px 8px 0; font-size: 15px; transition: background-color .3s, box-shadow .3s; }
+.hinweis.aktiv { background: #fff4b3; box-shadow: 0 0 0 2px var(--marker); }
 .hinweis b { color: var(--tinte); }
 
 /* Darstellung */
-.optionen { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
-.optionen button { min-height: 44px; padding: 4px 12px; border: 1px solid var(--rand); border-radius: 10px; background: var(--papier); font-weight: 600; font-size: 14px; }
+.optionen { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; }
+.optionen button { min-height: 44px; padding: 4px 10px; border: 1px solid var(--rand); border-radius: 10px; background: var(--papier); font-weight: 600; font-size: 14px; }
 .optionen button[aria-pressed=true] { background: var(--tinte); color: #fff; border-color: var(--tinte); }
 
 /* Alltagsszene */
 .szene { margin: 0; border: 1px solid var(--rand); border-radius: 12px; overflow: hidden; background: #fff; }
-.szene-bild { aspect-ratio: 16 / 5; background: #e8f0fb; }
+.szene-bild { aspect-ratio: 16 / 5; max-height: 126px; background: #e8f0fb; }
 .szene-bild svg { display: block; width: 100%; height: 100%; }
-.szene figcaption { padding: 8px 12px; font-size: 14px; border-top: 1px solid var(--rand); display: grid; gap: 6px; }
+.szene figcaption { padding: 8px 12px; font-size: 14px; line-height: 1.4; border-top: 1px solid var(--rand); display: grid; gap: 4px; }
 .szene figcaption p { margin: 0; }
-.grenze { padding-top: 6px; border-top: 1px dashed var(--rand); font-size: 13px; color: var(--leise); }
+.grenze { padding-top: 4px; border-top: 1px dashed var(--rand); font-size: 13px; color: var(--leise); }
 .grenze strong { display: block; font: 500 11px/16px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--blau); }
 
 /* Tabelle */
@@ -94,14 +96,16 @@ button { cursor: pointer; }
 .schritte .kl { font: 500 12px/16px var(--mono); letter-spacing: .06em; color: var(--rot); }
 .schritte b { font: 700 18px/1.2 var(--serif); }
 .schritte p { margin: 0; font-size: 15px; color: var(--leise); flex: 1; }
-.knopf { min-height: 44px; padding: 0 16px; border: 1px solid var(--tinte); border-radius: 10px; background: var(--blatt); font-weight: 700; font-size: 15px; align-self: flex-start; }
+.knopf { min-height: 44px; padding: 0 14px; border: 1px solid var(--tinte); border-radius: 10px; background: var(--blatt); font-weight: 700; font-size: 15px; align-self: flex-start; }
 .knopf:hover { background: var(--marker); }
+.knopf.sek { background: var(--papier); border-color: var(--rand); font-weight: 600; }
+.knopf.sek[aria-expanded=true] { border-color: var(--tinte); }
 .karten { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
 .karte { display: flex; flex-direction: column; gap: 12px; padding: 16px; background: var(--blatt); border: 1px solid var(--rand); border-radius: 12px; }
 .karte q { font: 700 19px/1.3 var(--serif); quotes: "„" "“"; min-height: calc(3 * 1.3em); }
 .karte .loes { margin: 0; font-size: 15px; color: var(--leise); }
 .karte .loes b { color: var(--tinte); }
-.karte .knopf { margin-top: auto; }
+.karte-akt { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
 .fuss { margin: 48px auto 32px; padding-top: 16px; border-top: 1px solid var(--rand); font-size: 14px; color: var(--leise); }
 .fuss a { color: var(--blau); }
 
@@ -109,7 +113,7 @@ button { cursor: pointer; }
   .held { display: flex; flex-direction: column; height: auto; max-height: none; min-height: 0; }
   .graphbox { flex: none; height: min(calc(100vw - 48px), 46svh); }
   .rechts { overflow: visible; }
-  .szene-bild { aspect-ratio: auto; height: 170px; }
+  .szene-bild { aspect-ratio: auto; max-height: none; height: 150px; }
   .links, .rechts { display: contents; }
   .graphbox { order: 1; } .seg { order: 2; } .formelbox { order: 3; } .regler { order: 4; } .szene { order: 5; } .optionen { order: 6; } .hinweis { order: 7; } .tabelle { order: 8; }
   .schritte { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -121,8 +125,10 @@ button { cursor: pointer; }
   .wrap { width: calc(100% - 32px); }
   .kopf h1 { font-size: 26px; } .lead { display: none; }
   .held { gap: 8px; }
-   .graphbox { height: calc(100vw - 32px); padding: 4px; }
+  .graphbox { height: min(calc(100vw - 32px), 38svh); padding: 4px; }
+  .szene-bild { height: 126px; }
   .stufe { display: none; } .formelbox { padding: 8px 12px; }
+  .seg .lang { display: none; } .seg .kurz { display: inline; }
   .seg button small { display: none; }
   .seg button { min-height: 44px; font-size: 13px; }
   .schritte, .karten { grid-template-columns: 1fr; }
